@@ -1,4 +1,4 @@
-## 基本语法
+# 基本语法
 
 ## 定义包
 
@@ -15,6 +15,7 @@
 `fun sum(a: Int, b: Int): Int { `
    `return a + b`
 `}`
+
 对上面的函数进行简化，可以直接写成如下格式
 
 `fun sum(a: Int, b: Int) = a + b`
