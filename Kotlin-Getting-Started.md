@@ -3,106 +3,106 @@
 ## 定义包
 
 包一般定义在文件的头部
-`package my.demo `
-`import java.util.* `
-// ...
+    `package my.demo `
+    `import java.util.* `
+    // ...
 目录和包名并不需要完全一样（文件可以在任意的工程目录中）
 
 ## 定义函数
 
 这里我们定义一个两个Int类型参数并返回类型为Int的函数
 
-`fun sum(a: Int, b: Int): Int { `
-   `return a + b`
-`}`
+    `fun sum(a: Int, b: Int): Int { `
+       `return a + b`
+    `}`
 
 对上面的函数进行简化，可以直接写成如下格式
 
-`fun sum(a: Int, b: Int) = a + b`
+    `fun sum(a: Int, b: Int) = a + b`
 
 定义无返回值的函数，如下
 
-`fun printSum(a: Int, b: Int): Unit { `
-    `println("sum of $a and $b is ${a + b}")`
-`}`
+    `fun printSum(a: Int, b: Int): Unit { `
+        `println("sum of $a and $b is ${a + b}")`
+    `}`
 Unit 可以忽略显示
 
-`fun printSum(a: Int, b: Int) {`
-    `println("sum of $a and $b is ${a + b}")`
-`}`
+    `fun printSum(a: Int, b: Int) {`
+       `println("sum of $a and $b is ${a + b}")`
+    `}`
 
 ## 定义局部变量
 
 只能赋值一次（只读）的常量定义
 
-`val a: Int = 1 // Int类型变量`
-`val b = 2 // 自动推断为Int类型`
-`val c: Int //未初始化的Int类型变量`
-`c = 3 // deferred assignment`
+    `val a: Int = 1 // Int类型变量`
+    `val b = 2 // 自动推断为Int类型`
+    `val c: Int //未初始化的Int类型变量`
+    `c = 3 // deferred assignment`
 
 可改变的变量
 
-`var x = 5 // `Int` type is inferred `
-`x += 1`
+    `var x = 5 // `Int` type is inferred `
+    `x += 1`
 
 ## 注释
 
 你Java与Javascript一样 ，Kotlin提供了单行与多行注释
 
-`// This is an end-of-line comment`
-`/* This is a block comment on multiple lines. */`
+   `// This is an end-of-line comment`
+   `/* This is a block comment on multiple lines. */`
 
 使用String 格式化模板
 
-`var a = 1`
-`// 简单变量: `
-`val s1 = "a is $a"`
+    `var a = 1`
+    `// 简单变量: `
+    `val s1 = "a is $a"`
 
-`a=2`
-`// 表达式:`
-`val s2 = "${s1.replace("is", "was")}, but now is $a"`
+    `a=2`
+    `// 表达式:`
+    `val s2 = "${s1.replace("is", "was")}, but now is $a"`
 
 ## 条件表达式
 
-`fun maxOf(a: Int, b: Int): Int {`
-  `if (a > b) {`
-     `return a `
-  `}else {`
-      `return b `
-  `}`
-`}`
+    `fun maxOf(a: Int, b: Int): Int {`
+      `if (a > b) {`
+         `return a `
+     `}else {`
+         `return b `
+     `}`
+    `}`
 简化
 
-`fun maxOf(a: Int, b: Int) = if (a > b) a else b`
+    `fun maxOf(a: Int, b: Int) = if (a > b) a else b`
 允许为null的变量
 
 当变量有可能为null时，必须给变量加上明确的标志
 
 返回值可以为null
 
-`fun parseInt(str: String): Int? { `
-   `// ...`
-`}`
+    `fun parseInt(str: String): Int? { `
+       `// ...`
+    `}`
 
 ## 类型检查与自动强制转换
 
-is 操作符可以对变量进行类型检查，如果变量不可改变并且类型检查正确，则会自动转换类型。
+*is* 操作符可以对变量进行类型检查，如果变量不可改变并且类型检查正确，则会自动转换类型。
 
-`fun getStringLength(obj: Any): Int? {`
-  `if (obj is String) {`
-`//`obj` 将自动转换成String类型`
-     `return obj.length `
-   `}`
-   `// `obj` 类型依然为Any`
-   `return null`
-`}`
+    `fun getStringLength(obj: Any): Int? {`
+      `if (obj is String) {`
+    `//`obj` 将自动转换成String类型`
+         `return obj.length `
+       `}`
+       `// `obj` 类型依然为Any`
+       `return null`
+    `}`
 or
 
-`fun getStringLength(obj: Any): Int? { `
-   `if (obj !is String) return null`
-   `// `obj` is automatically cast to `String` in this branch`
-   `return obj.length `
-`}`
+    `fun getStringLength(obj: Any): Int? { `
+       `if (obj !is String) return null`
+       `// `obj` is automatically cast to `String` in this branch`
+       `return obj.length `
+    `}`
 
 ## For循环
 
