@@ -14,9 +14,9 @@
 
 冒号分隔类型与父类型时，前面要加空格；当冒号分隔类型与实例时，前面不要加空格
 
-`interface Foo<out T : Any> : Bar {`
- `fun foo(a: Int): T`
-`}`
+    interface Foo<out T : Any> : Bar {
+       fun foo(a: Int): T
+    }
 
 ## Lambdas 
 
