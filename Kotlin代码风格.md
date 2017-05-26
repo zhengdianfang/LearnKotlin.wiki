@@ -22,7 +22,7 @@
 
 在Lambdas表达式中，大括号两端加上空格，箭头两端也要加空格来分隔参数
 
-`list.filter { it > 10 }.map { element -> element * 2 }`
+    list.filter { it > 10 }.map { element -> element * 2 }
 
 Lambdas要简短，尽量避免嵌套。最好使用 it 为参数名，Lambdas中参数要显示声明。
 
